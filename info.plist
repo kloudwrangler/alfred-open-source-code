@@ -252,9 +252,9 @@ Source and releases: https://github.com/kloudwrangler/alfred-source-code</string
 		<key>17C26EC4-FDA3-4FEA-907B-A1004281CFF8</key>
 		<dict>
 			<key>xpos</key>
-			<real>375.0</real>
+			<real>375</real>
 			<key>ypos</key>
-			<real>120.0</real>
+			<real>120</real>
 		</dict>
 		<key>6F0C3A1E-2B4D-4C5E-9A10-1D2E3F405161</key>
 		<dict>
@@ -287,9 +287,9 @@ Source and releases: https://github.com/kloudwrangler/alfred-source-code</string
 		<key>A09BB243-5F55-4C8B-9859-89D1668FB5A1</key>
 		<dict>
 			<key>xpos</key>
-			<real>75.0</real>
+			<real>75</real>
 			<key>ypos</key>
-			<real>120.0</real>
+			<real>120</real>
 		</dict>
 		<key>AD407E52-6F81-4092-BE54-5162738495A5</key>
 		<dict>
@@ -326,7 +326,7 @@ Source and releases: https://github.com/kloudwrangler/alfred-source-code</string
 		</dict>
 	</array>
 	<key>version</key>
-	<string>0.0.1</string>
+	<string>0.1.0</string>
 	<key>webaddress</key>
 	<string>kloudwrangler.com</string>
 </dict>
