@@ -1,0 +1,7 @@
+# This Mac's own workflow configuration (Source Code Directories)
+prefs.plist
+
+.venv/
+dist/
+__pycache__/
+.DS_Store

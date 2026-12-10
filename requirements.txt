@@ -1,0 +1,2 @@
+# Vendored into lib/ by `task deps`; lib/ is committed so installs need no pip.
+alfred-workflow3 @ git+ssh://git@gh-personal/kloudwrangler/alfred_workflow3.git@v0.2.0

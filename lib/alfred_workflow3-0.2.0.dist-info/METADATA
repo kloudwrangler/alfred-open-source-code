@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: alfred-workflow3
+Version: 0.2.0
+Summary: Modern Python 3 library for Alfred Script Filter workflows
+Requires-Python: >=3.9

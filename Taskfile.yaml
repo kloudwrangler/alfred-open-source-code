@@ -1,0 +1,45 @@
+version: 3
+
+vars:
+  # The Python Alfred runs scripts with; dependencies are resolved for it
+  PYTHON: /usr/bin/python3
+  REPO: kloudwrangler/alfred-source-code
+
+tasks:
+  deps:
+    desc: Install requirements.txt into lib/ (vendored and committed)
+    cmds:
+      # Apple's pip 21 can't build pyproject packages, so use a current pip
+      # in a throwaway venv made from the same Python
+      - "{{.PYTHON}} -m venv --upgrade-deps .venv > /dev/null"
+      - rm -rf lib
+      - .venv/bin/python -m pip install --quiet --disable-pip-version-check --no-compile --target lib -r requirements.txt
+
+  build:
+    desc: Zip the committed tree into dist/ as a .alfredworkflow file
+    vars:
+      PLIST_VERSION:
+        sh: plutil -extract version raw info.plist
+    cmds:
+      - mkdir -p dist
+      - git archive --format=zip -o dist/source-code-{{.PLIST_VERSION}}.alfredworkflow HEAD
+      - echo "Built dist/source-code-{{.PLIST_VERSION}}.alfredworkflow"
+
+  release:
+    desc: "Tag, push and publish a GitHub release: task release VERSION=x.y.z"
+    requires:
+      vars: [VERSION]
+    preconditions:
+      - sh: test -z "$(git status --porcelain)"
+        msg: Commit or stash your changes first
+      - sh: test "$(git branch --show-current)" = main
+        msg: Releases are made from main
+      - sh: "! git rev-parse -q --verify refs/tags/v{{.VERSION}} > /dev/null"
+        msg: Tag v{{.VERSION}} already exists
+    cmds:
+      - plutil -replace version -string "{{.VERSION}}" info.plist
+      - git diff --quiet info.plist || git commit -q -m "Release v{{.VERSION}}" info.plist
+      - git tag -a "v{{.VERSION}}" -m "v{{.VERSION}}"
+      - git push origin main "v{{.VERSION}}"
+      - task: build
+      - gh release create "v{{.VERSION}}" "dist/source-code-{{.VERSION}}.alfredworkflow" --repo {{.REPO}} --title "v{{.VERSION}}" --generate-notes
