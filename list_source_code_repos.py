@@ -40,5 +40,21 @@ def main(wf):
             )
 
     # Sorted by name across all sources, then by path for same-named repos
+    # Each modifier also needs a connection in info.plist to its action.
+    # type "file" gives Alfred's file actions (→); skipcheck because these
+    # were just listed. quicklookurl previews the folder with Shift.
     for repo in sorted(repos, key=lambda path: (path.name.lower(), str(path))):
-        wf.add_item(repo.name, subtitle=repo, arg=repo, icon=Icon.FOLDER)
+        (
+            wf.add_item(
+                repo.name,
+                subtitle=repo,
+                arg=repo,
+                icon=Icon.FOLDER,
+                type="file:skipcheck",
+                quicklookurl=repo,
+            )
+            .add_mod("cmd", subtitle="Reveal in Finder")
+            .add_mod("alt", subtitle="Copy path")
+            .add_mod("ctrl", subtitle="Open in Ghostty")
+            .add_mod("shift", subtitle="Open the repository's web page")
+        )
