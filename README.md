@@ -23,9 +23,9 @@ Type `src`, then part of a repository's name. Alfred learns which repository you
 Clone the repository with ghq, then link it into Alfred's workflows folder. These commands find the folder even when your Alfred preferences live somewhere other than the default:
 
 ```sh
-ghq get git@gh-personal:kloudwrangler/alfred-source-code.git
+ghq get https://github.com/kloudwrangler/alfred-open-source-code.git
 PREFS="$(defaults read com.runningwithcrayons.Alfred-Preferences syncfolder 2>/dev/null || echo "$HOME/Library/Application Support/Alfred")"
-ln -s "$(ghq list --full-path --exact kloudwrangler/alfred-source-code)" \
+ln -s "$(ghq list --full-path --exact kloudwrangler/alfred-open-source-code)" \
   "${PREFS/#\~/$HOME}/Alfred.alfredpreferences/workflows/user.workflow.source-code"
 ```
 
@@ -33,7 +33,7 @@ The clone is the only copy, so changes made there or in Alfred's editor are the 
 
 ### Without git
 
-Download the `.alfredworkflow` file from the [latest release](https://github.com/kloudwrangler/alfred-source-code/releases/latest) and double-click it.
+Download the `.alfredworkflow` file from the [latest release](https://github.com/kloudwrangler/alfred-open-source-code/releases/latest) and double-click it.
 
 > **Don't do this on a Mac where the workflow is a git clone.** Importing can replace the link, or the files in your clone.
 
@@ -119,7 +119,7 @@ To change a dependency, for example to move to a new `alfred_workflow3` tag, edi
 task deps
 ```
 
-`task deps` installs with `/usr/bin/python3`, so packages are resolved for the Python Alfred uses. It runs pip from a throwaway `.venv/`, because the pip that comes with Apple's Python can't build pyproject-based packages.
+`task deps` installs with `/usr/bin/python3`, so packages are resolved for the Python Alfred uses. It runs pip from a throwaway `.venv/`, because the pip that comes with Apple's Python can't build pyproject-based packages. `alfred_workflow3` is in a private repository, so this only works with access to it. Using the workflow doesn't need it, because `lib/` includes a copy.
 
 ### Release
 
@@ -134,3 +134,7 @@ The tree must be clean and on `main`. The task then:
 3. Builds `dist/source-code-0.0.2.alfredworkflow` from the committed tree and publishes it as a GitHub release.
 
 To build the `.alfredworkflow` file without releasing, run `task build`. It leaves out the development files listed in `.gitattributes`.
+
+## License
+
+[MIT](LICENSE). This also covers the copy of `alfred_workflow3` in `lib/`.

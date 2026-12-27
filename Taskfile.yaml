@@ -3,7 +3,7 @@ version: 3
 vars:
   # The Python Alfred runs scripts with; dependencies are resolved for it
   PYTHON: /usr/bin/python3
-  REPO: kloudwrangler/alfred-source-code
+  REPO: kloudwrangler/alfred-open-source-code
 
 tasks:
   deps:
