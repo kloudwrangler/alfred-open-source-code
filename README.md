@@ -1,6 +1,6 @@
 # Source Code
 
-An Alfred workflow that lists the repositories in your source code folders and opens the one you pick in VS Code.
+An Alfred workflow that lists your [ghq](https://github.com/x-motemen/ghq) repositories and opens the one you pick in VS Code.
 
 Type `src`, then part of a repository's name. Alfred learns which repository you pick for a query and ranks it first next time.
 
@@ -9,7 +9,7 @@ Type `src`, then part of a repository's name. Alfred learns which repository you
 | Enter | Open in VS Code |
 | ⌘ Enter | Reveal in Finder |
 | ⌥ Enter | Copy the path |
-| ⌃ Enter | Open in Ghostty |
+| ⌃ Enter | Open in your terminal app |
 | ⇧ Enter | Open the repository's web page |
 | → | Alfred's file actions |
 | ⇧ | Quick Look |
@@ -20,27 +20,36 @@ Type `src`, then part of a repository's name. Alfred learns which repository you
 
 ### With git (recommended)
 
-Clone the repository into Alfred's workflows folder. This command finds the folder even when your Alfred preferences live somewhere other than the default:
+Clone the repository with ghq, then link it into Alfred's workflows folder. These commands find the folder even when your Alfred preferences live somewhere other than the default:
 
 ```sh
+ghq get git@gh-personal:kloudwrangler/alfred-source-code.git
 PREFS="$(defaults read com.runningwithcrayons.Alfred-Preferences syncfolder 2>/dev/null || echo "$HOME/Library/Application Support/Alfred")"
-git clone git@gh-personal:kloudwrangler/alfred-source-code.git \
+ln -s "$(ghq list --full-path --exact kloudwrangler/alfred-source-code)" \
   "${PREFS/#\~/$HOME}/Alfred.alfredpreferences/workflows/user.workflow.source-code"
 ```
 
-Alfred picks the workflow up straight away. Python packages need no install, because they're committed in `lib/`. The only requirement is Python 3 at `/usr/bin/python3`, which comes with Apple's Command Line Tools (`xcode-select --install`).
+The clone is the only copy, so changes made there or in Alfred's editor are the same files. If the workflow doesn't appear, restart Alfred. Python packages need no install, because they're committed in `lib/`. The only requirement is Python 3 at `/usr/bin/python3`, which comes with Apple's Command Line Tools (`xcode-select --install`).
 
 ### Without git
 
 Download the `.alfredworkflow` file from the [latest release](https://github.com/kloudwrangler/alfred-source-code/releases/latest) and double-click it.
 
-> **Don't do this on a Mac where the workflow is a git clone.** Importing replaces the workflow's folder, including `.git`.
+> **Don't do this on a Mac where the workflow is a git clone.** Importing can replace the link, or the files in your clone.
 
 ## Configure
 
-In Alfred Preferences, select the workflow and click **Configure Workflow**. Set **Source Code Directories** to one folder per line; `~` is allowed.
+In Alfred Preferences, select the workflow and click **Configure Workflow**. `~` is allowed in both folder settings.
 
-Alfred stores this value in `prefs.plist`, which git ignores, so each Mac keeps its own folders.
+| Setting | What it does |
+| --- | --- |
+| **ghq Root** | Lists every git repository under this folder, including ones in GitLab subgroups. The default is `~/dev`. Use the folder that `ghq root` prints. |
+| **Extra Directories** | Optional, one folder per line. Lists every folder directly inside each one, even if it isn't a git repository. |
+| **Terminal App** | The app that ⌃ Enter opens a repository in, by name, such as `Ghostty` or `iTerm`. The default is `Terminal`. The app must be able to open a folder (`open -a <app> <folder>`). |
+
+The workflow reads the folders itself, so it doesn't need the `ghq` command.
+
+Alfred stores these values in `prefs.plist`, which git ignores, so each Mac keeps its own folders.
 
 ## Web pages
 
@@ -93,7 +102,7 @@ If the folder isn't a git repository, has no remote, or has a remote that isn't 
 
 | Installed with | How to upgrade |
 | --- | --- |
-| git | `git pull` in the workflow's folder, or `git checkout vX.Y.Z` to pin a version |
+| git | `git pull` in the clone, or `git checkout vX.Y.Z` to pin a version |
 | A release | Double-click the newer `.alfredworkflow` file. Alfred keeps your configuration. |
 
 ## Develop
