@@ -22,8 +22,8 @@ tasks:
         sh: plutil -extract version raw info.plist
     cmds:
       - mkdir -p dist
-      - git archive --format=zip -o dist/source-code-{{.PLIST_VERSION}}.alfredworkflow HEAD
-      - echo "Built dist/source-code-{{.PLIST_VERSION}}.alfredworkflow"
+      - git archive --format=zip -o dist/open-source-code-{{.PLIST_VERSION}}.alfredworkflow HEAD
+      - echo "Built dist/open-source-code-{{.PLIST_VERSION}}.alfredworkflow"
 
   release:
     desc: "Tag, push and publish a GitHub release: task release VERSION=x.y.z"
@@ -42,4 +42,4 @@ tasks:
       - git tag -a "v{{.VERSION}}" -m "v{{.VERSION}}"
       - git push origin main "v{{.VERSION}}"
       - task: build
-      - gh release create "v{{.VERSION}}" "dist/source-code-{{.VERSION}}.alfredworkflow" --repo {{.REPO}} --title "v{{.VERSION}}" --generate-notes
+      - gh release create "v{{.VERSION}}" "dist/open-source-code-{{.VERSION}}.alfredworkflow" --repo {{.REPO}} --title "v{{.VERSION}}" --generate-notes

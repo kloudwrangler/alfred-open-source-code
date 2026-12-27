@@ -1,12 +1,12 @@
-# Source Code
+# Open Source Code
 
-An Alfred workflow that lists your [ghq](https://github.com/x-motemen/ghq) repositories and opens the one you pick in VS Code.
+An Alfred workflow that lists your [ghq](https://github.com/x-motemen/ghq) repositories and opens the one you pick in your editor.
 
 Type `src`, then part of a repository's name. Alfred learns which repository you pick for a query and ranks it first next time.
 
 | Key | Action |
 | --- | --- |
-| Enter | Open in VS Code |
+| Enter | Open in your editor (VS Code by default) |
 | ⌘ Enter | Reveal in Finder |
 | ⌥ Enter | Copy the path |
 | ⌃ Enter | Open in your terminal app |
@@ -26,7 +26,7 @@ Clone the repository with ghq, then link it into Alfred's workflows folder. Thes
 ghq get https://github.com/kloudwrangler/alfred-open-source-code.git
 PREFS="$(defaults read com.runningwithcrayons.Alfred-Preferences syncfolder 2>/dev/null || echo "$HOME/Library/Application Support/Alfred")"
 ln -s "$(ghq list --full-path --exact kloudwrangler/alfred-open-source-code)" \
-  "${PREFS/#\~/$HOME}/Alfred.alfredpreferences/workflows/user.workflow.source-code"
+  "${PREFS/#\~/$HOME}/Alfred.alfredpreferences/workflows/user.workflow.open-source-code"
 ```
 
 The clone is the only copy, so changes made there or in Alfred's editor are the same files. If the workflow doesn't appear, restart Alfred. Python packages need no install, because they're committed in `lib/`. The only requirement is Python 3 at `/usr/bin/python3`, which comes with Apple's Command Line Tools (`xcode-select --install`).
@@ -45,11 +45,18 @@ In Alfred Preferences, select the workflow and click **Configure Workflow**. `~`
 | --- | --- |
 | **ghq Root** | Lists every git repository under this folder, including ones in GitLab subgroups. The default is `~/dev`. Use the folder that `ghq root` prints. |
 | **Extra Directories** | Optional, one folder per line. Lists every folder directly inside each one, even if it isn't a git repository. |
+| **Editor App** | The app that Enter opens a repository in, by name or full path, such as `Cursor` or `Zed`. The default is `Visual Studio Code`. |
 | **Terminal App** | The app that ⌃ Enter opens a repository in, by name, such as `Ghostty` or `iTerm`. The default is `Terminal`. The app must be able to open a folder (`open -a <app> <folder>`). |
 
 The workflow reads the folders itself, so it doesn't need the `ghq` command.
 
 Alfred stores these values in `prefs.plist`, which git ignores, so each Mac keeps its own folders.
+
+### Hotkey
+
+A hotkey that opens `src` is optional, and none is set by default. To add one, open the workflow in Alfred Preferences, double-click the **Hotkey** block and press the keys you want.
+
+Alfred saves the hotkey in `info.plist`, not `prefs.plist`. In a git clone it shows up as a local change, so don't commit it unless you want it on every Mac.
 
 ## Web pages
 
@@ -105,6 +112,8 @@ If the folder isn't a git repository, has no remote, or has a remote that isn't 
 | git | `git pull` in the clone, or `git checkout vX.Y.Z` to pin a version |
 | A release | Double-click the newer `.alfredworkflow` file. Alfred keeps your configuration. |
 
+The bundle ID changed after v0.2.0. If you installed v0.2.0 or earlier from a release, Alfred adds the newer version as a separate workflow. Copy your settings across, then delete the old one.
+
 ## Develop
 
 Change the workflow in Alfred Preferences or in this folder, then commit and push. Alfred edits `info.plist` whenever you change the workflow in its editor, even when you only move an object, so expect diffs there.
@@ -131,7 +140,7 @@ The tree must be clean and on `main`. The task then:
 
 1. Sets the version in `info.plist` and commits it.
 2. Tags `v0.0.2` and pushes `main` and the tag.
-3. Builds `dist/source-code-0.0.2.alfredworkflow` from the committed tree and publishes it as a GitHub release.
+3. Builds `dist/open-source-code-0.0.2.alfredworkflow` from the committed tree and publishes it as a GitHub release.
 
 To build the `.alfredworkflow` file without releasing, run `task build`. It leaves out the development files listed in `.gitattributes`.
 

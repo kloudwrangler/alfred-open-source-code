@@ -3,11 +3,24 @@
 <plist version="1.0">
 <dict>
 	<key>bundleid</key>
-	<string>com.kloudwrangler.source-code</string>
+	<string>com.kloudwrangler.alfred.open-source-code</string>
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
 	<dict>
+		<key>17C26EC4-FDA3-4FEA-907B-A1004281CFF8</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AD407E52-6F81-4092-BE54-5162738495A5</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>8B2E5C30-4D6F-4E70-9C32-3F4051627383</key>
 		<array>
 			<dict>
@@ -87,17 +100,61 @@
 				<false/>
 			</dict>
 		</array>
+		<key>BE518F63-7092-41A3-8F65-62738495A6B6</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A09BB243-5F55-4C8B-9859-89D1668FB5A1</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>Aldo Perez</string>
 	<key>description</key>
-	<string>Open a source code repository in VS Code</string>
+	<string>Open a source code repository in your editor</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
-	<string>Source Code</string>
+	<string>Open Source Code</string>
 	<key>objects</key>
 	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>hotstring</key>
+				<string></string>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>BE518F63-7092-41A3-8F65-62738495A6B6</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
 		<dict>
 			<key>config</key>
 			<dict>
@@ -134,7 +191,7 @@
 				<key>subtext</key>
 				<string>Show me all my source code</string>
 				<key>title</key>
-				<string>Source Code</string>
+				<string>Open Source Code</string>
 				<key>type</key>
 				<integer>8</integer>
 				<key>withspace</key>
@@ -150,17 +207,26 @@
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>openwith</key>
-				<string>/Applications/Visual Studio Code.app</string>
-				<key>sourcefile</key>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>app="${EDITOR_APP:-Visual Studio Code}"
+/usr/bin/open -a "$app" "$1" 2&gt;/dev/null || printf '%s' "Couldn't open $app. Check Editor App in the workflow configuration."</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
 				<string></string>
+				<key>type</key>
+				<integer>0</integer>
 			</dict>
 			<key>type</key>
-			<string>alfred.workflow.action.openfile</string>
+			<string>alfred.workflow.action.script</string>
 			<key>uid</key>
 			<string>17C26EC4-FDA3-4FEA-907B-A1004281CFF8</string>
 			<key>version</key>
-			<integer>3</integer>
+			<integer>2</integer>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -230,7 +296,7 @@
 				<key>text</key>
 				<string>{query}</string>
 				<key>title</key>
-				<string>Source Code</string>
+				<string>Open Source Code</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.output.notification</string>
@@ -264,9 +330,9 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Type src, then part of a repository's name, and press Enter to open it in VS Code.
+	<string>Type src, then part of a repository's name, and press Enter to open it in your editor.
 
-Configure Workflow: set ghq Root to the folder that `ghq root` prints. Extra Directories is optional, one folder per line. ~ is allowed in both. Terminal App is the app that ⌃ Enter opens.
+Configure Workflow: set ghq Root to the folder that `ghq root` prints. Extra Directories is optional, one folder per line. ~ is allowed in both. Editor App and Terminal App are the apps that Enter and ⌃ Enter open.
 
 Source and releases: https://github.com/kloudwrangler/alfred-open-source-code</string>
 	<key>uidata</key>
@@ -274,51 +340,60 @@ Source and releases: https://github.com/kloudwrangler/alfred-open-source-code</s
 		<key>17C26EC4-FDA3-4FEA-907B-A1004281CFF8</key>
 		<dict>
 			<key>xpos</key>
-			<real>375</real>
+			<real>505</real>
 			<key>ypos</key>
-			<real>120</real>
+			<real>25</real>
 		</dict>
 		<key>6F0C3A1E-2B4D-4C5E-9A10-1D2E3F405161</key>
 		<dict>
 			<key>xpos</key>
-			<real>375</real>
+			<real>505</real>
 			<key>ypos</key>
-			<real>250</real>
+			<real>155</real>
 		</dict>
 		<key>7A1D4B2F-3C5E-4D6F-8B21-2E3F40516272</key>
 		<dict>
 			<key>xpos</key>
-			<real>375</real>
+			<real>505</real>
 			<key>ypos</key>
-			<real>380</real>
+			<real>285</real>
 		</dict>
 		<key>8B2E5C30-4D6F-4E70-9C32-3F4051627383</key>
 		<dict>
 			<key>xpos</key>
-			<real>375</real>
+			<real>505</real>
 			<key>ypos</key>
-			<real>510</real>
+			<real>415</real>
 		</dict>
 		<key>9C3F6D41-5E70-4F81-AD43-405162738494</key>
 		<dict>
 			<key>xpos</key>
-			<real>375</real>
+			<real>505</real>
 			<key>ypos</key>
-			<real>640</real>
+			<real>545</real>
 		</dict>
 		<key>A09BB243-5F55-4C8B-9859-89D1668FB5A1</key>
 		<dict>
 			<key>xpos</key>
-			<real>75</real>
+			<real>205</real>
 			<key>ypos</key>
-			<real>120</real>
+			<real>25</real>
 		</dict>
 		<key>AD407E52-6F81-4092-BE54-5162738495A5</key>
 		<dict>
 			<key>xpos</key>
-			<real>575</real>
+			<real>705</real>
 			<key>ypos</key>
-			<real>640</real>
+			<real>545</real>
+		</dict>
+		<key>BE518F63-7092-41A3-8F65-62738495A6B6</key>
+		<dict>
+			<key>note</key>
+			<string>Optional: double-click to set a hotkey that opens src</string>
+			<key>xpos</key>
+			<real>30</real>
+			<key>ypos</key>
+			<real>15</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -366,6 +441,27 @@ Source and releases: https://github.com/kloudwrangler/alfred-open-source-code</s
 			<string>textarea</string>
 			<key>variable</key>
 			<string>SOURCE_CODE_DIR</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>Visual Studio Code</string>
+				<key>placeholder</key>
+				<string>Visual Studio Code</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>The app Enter opens a repository in, such as Cursor or Zed</string>
+			<key>label</key>
+			<string>Editor App</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>EDITOR_APP</string>
 		</dict>
 		<dict>
 			<key>config</key>
