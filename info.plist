@@ -486,7 +486,7 @@ Source and releases: https://github.com/kloudwrangler/alfred-open-source-code</s
 		</dict>
 	</array>
 	<key>version</key>
-	<string>0.2.0</string>
+	<string>0.3.0</string>
 	<key>webaddress</key>
 	<string>kloudwrangler.com</string>
 </dict>
